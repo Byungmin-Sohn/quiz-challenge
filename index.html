@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Challenge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen active">
+      <h1 class="title">Quiz Challenge</h1>
+      <p class="subtitle">일반 상식 퀴즈에 도전해보세요!</p>
+      <div class="stats-preview">
+        <div class="stat-item">
+          <span class="stat-number">10</span>
+          <span class="stat-label">문제</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">15s</span>
+          <span class="stat-label">제한시간</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">100</span>
+          <span class="stat-label">만점</span>
+        </div>
+      </div>
+      <button id="start-btn" class="btn btn-primary">시작하기</button>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quiz-screen" class="screen">
+      <div class="quiz-header">
+        <div class="progress-info">
+          <span id="question-count">1 / 10</span>
+          <span id="score-display">Score: 0</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <div class="timer-wrap">
+          <svg class="timer-ring" viewBox="0 0 60 60">
+            <circle class="timer-bg" cx="30" cy="30" r="26"/>
+            <circle id="timer-circle" class="timer-fg" cx="30" cy="30" r="26"/>
+          </svg>
+          <span id="timer-text" class="timer-text">15</span>
+        </div>
+      </div>
+
+      <div class="question-area">
+        <h2 id="question-text" class="question-text"></h2>
+      </div>
+
+      <div id="options" class="options"></div>
+
+      <div id="feedback" class="feedback hidden">
+        <p id="feedback-text"></p>
+      </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="result-screen" class="screen">
+      <h1 class="result-title" id="result-title"></h1>
+      <div class="result-circle">
+        <svg viewBox="0 0 120 120">
+          <circle class="result-bg" cx="60" cy="60" r="52"/>
+          <circle id="result-ring" class="result-fg" cx="60" cy="60" r="52"/>
+        </svg>
+        <span id="result-score" class="result-score">0</span>
+      </div>
+      <div class="result-details">
+        <div class="detail-row correct">
+          <span>정답</span>
+          <span id="correct-count">0</span>
+        </div>
+        <div class="detail-row wrong">
+          <span>오답</span>
+          <span id="wrong-count">0</span>
+        </div>
+        <div class="detail-row time">
+          <span>평균 응답시간</span>
+          <span id="avg-time">0s</span>
+        </div>
+      </div>
+      <div class="result-buttons">
+        <button id="retry-btn" class="btn btn-primary">다시 도전</button>
+        <button id="review-btn" class="btn btn-secondary">오답 확인</button>
+      </div>
+    </div>
+
+    <!-- Review Screen -->
+    <div id="review-screen" class="screen">
+      <h1 class="review-title">오답 노트</h1>
+      <div id="review-list" class="review-list"></div>
+      <button id="back-btn" class="btn btn-primary">돌아가기</button>
+    </div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
